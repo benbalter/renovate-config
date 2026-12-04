@@ -36,10 +36,11 @@
       "groupName": "GitHub Actions"
     },
     {
-      "description": "Group major GitHub Actions updates into one PR (usually just runtime bumps)",
+      "description": "Group major GitHub Actions updates into one PR (usually just runtime bumps). groupSlug keeps parentheses out of the branch name, which Cloudflare Workers Builds rejects as a preview name.",
       "matchManagers": ["github-actions"],
       "matchUpdateTypes": ["major"],
-      "groupName": "GitHub Actions (major)"
+      "groupName": "GitHub Actions (major)",
+      "groupSlug": "github-actions-major"
     },
     {
       "description": "Group astro and its official integrations so they move in lockstep. Security fixes stay separate: Renovate's vulnerabilityAlerts defaults force groupName null after packageRules.",

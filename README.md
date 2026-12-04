@@ -36,7 +36,9 @@ Renovate resolves [`default.json`](default.json) for a `github>benbalter/renovat
   throttle instead. `prHourlyLimit` is off (runs are hours apart, so it only capped each run);
   `prConcurrentLimit: 15` caps open PRs per repo. PRs are labeled `dependencies`.
 - **Grouping**: GitHub Actions non-major updates in one PR, Actions majors in another; `astro` +
-  `@astrojs/*` together.
+  `@astrojs/*` together. The Actions-majors group sets `groupSlug: github-actions-major` because
+  the default slug, `major-github-actions-(major)`, has parentheses, and Cloudflare Workers Builds
+  fails any branch whose name isn't a valid preview name.
 - **`gitIgnoredAuthors`**: commits by `github-actions[bot]` (e.g. a workflow rebuilding `dist/`)
   don't make Renovate treat its branch as edited, so it keeps rebasing it.
 - **TypeScript held below 7** (`allowedVersions: "<7"`): typescript-eslint 8 and `astro check`
